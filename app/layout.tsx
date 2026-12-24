@@ -1,3 +1,4 @@
+
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
@@ -9,63 +10,84 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-// Title: keep under ~60 characters. Description: 150–160 characters.
-const TITLE = "Custom Software, Web & Mobile App Development | YBCSOFT";
-const DESC =
-  "YBCSOFT builds custom software, web and mobile apps for startups and businesses worldwide. UI/UX design, IT services, freelancing support and video editing.";
+const TITLE =
+  "Software Development Company in India | YBCSOFT";
 
-const OG_IMAGE = "/assets/og/ybcsoft-og.jpg"; // create a 1200x630 image
+const DESCRIPTION =
+  "YBCSOFT provides custom software, website and mobile app development, SaaS solutions, UI/UX design and IT services for startups and businesses worldwide.";
+
+const OG_IMAGE = "/assets/og/ybcsoft-og.jpg";
 const LOGO = "/assets/logo/ybcsoft-logo.jpg";
+
+const PHONE = "+917992497677";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: TITLE, template: "%s | YBCSOFT" },
-  description: DESC,
+
+  title: {
+    default: TITLE,
+    template: "%s | YBCSOFT",
+  },
+
+  description: DESCRIPTION,
+
   applicationName: "YBCSOFT",
   authors: [{ name: "YBCSOFT", url: SITE.url }],
   creator: "YBCSOFT",
   publisher: "YBCSOFT",
   category: "technology",
-  generator: "Next.js",
+
   keywords: [
-    "software development company",
-    "custom software development",
-    "web development company",
-    "mobile app development",
-    "Android and iOS app development",
-    "website design and development",
-    "UI/UX design services",
-    "freelancing services",
-    "IT consulting and services",
-    "professional video editing",
-    "software company in India",
     "YBCSOFT",
+    "software development company in India",
+    "custom software development",
+    "web application development",
+    "website development company",
+    "mobile app development company",
+    "Android app development",
+    "iOS app development",
+    "React.js development",
+    "Next.js development",
+    "Angular development",
+    "SaaS application development",
+    "UI UX design services",
+    "IT consulting services",
+    "responsive web development",
   ],
-  alternates: { canonical: "/" },
-  formatDetection: { email: false, address: false, telephone: false },
+
+  alternates: {
+    canonical: "/",
+  },
+
   openGraph: {
-    title: TITLE,
-    description: DESC,
+    type: "website",
+    locale: "en_IN",
     url: SITE.url,
     siteName: "YBCSOFT",
-    type: "website",
-    locale: "en_US",
+    title: TITLE,
+    description: DESCRIPTION,
     images: [
       {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "YBCSOFT – Software, Web & Mobile App Development",
+        alt: "YBCSOFT Software and Application Development",
       },
     ],
   },
+
   twitter: {
     card: "summary_large_image",
     title: TITLE,
-    description: DESC,
+    description: DESCRIPTION,
     images: [OG_IMAGE],
   },
-  icons: { icon: LOGO, apple: LOGO },
+
+  icons: {
+    icon: LOGO,
+    apple: LOGO,
+  },
+
   robots: {
     index: true,
     follow: true,
@@ -77,23 +99,29 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  // Add your real codes from Search Console / Bing Webmaster
-  // verification: { google: "YOUR_GOOGLE_CODE", other: { "msvalidate.01": "YOUR_BING_CODE" } },
+
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#242424",
-  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
+  themeColor: "#242424",
+  colorScheme: "dark",
 };
 
 const services = [
   "Custom Software Development",
-  "Web Development",
-  "Mobile App Development",
+  "Website Development",
+  "Web Application Development",
+  "Mobile Application Development",
   "UI/UX Design",
-  "Freelancing & IT Services",
+  "SaaS Development",
+  "IT Consulting",
   "Professional Video Editing",
 ];
 
@@ -104,64 +132,74 @@ const jsonLd = {
       "@type": "Organization",
       "@id": `${SITE.url}/#organization`,
       name: "YBCSOFT",
-      alternateName: "YBCSOFT Software Solutions",
       url: SITE.url,
-      logo: { "@type": "ImageObject", url: `${SITE.url}${LOGO}` },
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE.url}${LOGO}`,
+      },
       email: SITE.email,
-      telephone: "+917992497677",
-      sameAs: [SITE.facebook],
-      description: DESC,
-      contactPoint: [
-        {
-          "@type": "ContactPoint",
-          telephone: "+917992497677",
-          email: SITE.email,
-          contactType: "sales",
-          areaServed: "Worldwide",
-          availableLanguage: ["English", "Hindi"],
-        },
-      ],
+      telephone: PHONE,
+      sameAs: [SITE.facebook].filter(Boolean),
     },
     {
       "@type": "WebSite",
       "@id": `${SITE.url}/#website`,
       url: SITE.url,
       name: "YBCSOFT",
-      description: DESC,
-      inLanguage: "en",
-      publisher: { "@id": `${SITE.url}/#organization` },
+      publisher: {
+        "@id": `${SITE.url}/#organization`,
+      },
+      inLanguage: "en-IN",
     },
     {
       "@type": "ProfessionalService",
-      "@id": `${SITE.url}/#service`,
+      "@id": `${SITE.url}/#professional-service`,
       name: "YBCSOFT",
       url: SITE.url,
       image: `${SITE.url}${OG_IMAGE}`,
-      telephone: "+917992497677",
+      telephone: PHONE,
       email: SITE.email,
-      areaServed: "Worldwide",
-      parent: { "@id": `${SITE.url}/#organization` },
+      parentOrganization: {
+        "@id": `${SITE.url}/#organization`,
+      },
+      areaServed: {
+        "@type": "Place",
+        name: "Worldwide",
+      },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "YBCSOFT Services",
         itemListElement: services.map((name) => ({
           "@type": "Offer",
-          itemOffered: { "@type": "Service", name },
+          itemOffered: {
+            "@type": "Service",
+            name,
+            provider: {
+              "@id": `${SITE.url}/#organization`,
+            },
+          },
         })),
       },
     },
   ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="en" className={jakarta.className}>
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
+
       <body>{children}</body>
     </html>
   );

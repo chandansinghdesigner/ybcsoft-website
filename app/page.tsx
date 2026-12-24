@@ -10,10 +10,12 @@ import CTA from "@/components/CTA";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
+import ChristmasCelebration from "@/components/ChristmasCelebration";
 
 export default function Home() {
   return (
     <>
+      <ChristmasCelebration />
       <Header />
       <main id="main">
         <HeroSection />

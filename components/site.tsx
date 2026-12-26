@@ -1,0 +1,15 @@
+import HeroArt from "./HeroArt";
+import Link from "next/link";
+import {SITE,SERVICES,STEPS,INDUSTRIES} from "@/lib/data";
+export const NAV=[["/","Home"],["/about","About"],["/industries","Industries"],["/portfolio","Portfolio"],["/technologies","Technologies"],["/contact","Contact"]];
+export const meta=(title:string,description:string,path:string)=>({title,description,alternates:{canonical:path},openGraph:{title,description,url:path,images:["/assets/og/ybcsoft-og.jpg"]}});
+export const Hero=({title,text}:{title:string;text:string})=><section className="hero"><div className="wrap split"><div><h1>{title}</h1><p>{text}</p><Link className="btn" href="/contact">Discuss your project</Link></div><HeroArt/></div></section>;
+export const Sec=({title,children,alt}:{title:string;children:React.ReactNode;alt?:boolean})=><section className={alt?"sec alt":"sec"}><div className="wrap"><h2>{title}</h2>{children}</div></section>;
+export const Cards=({items}:{items:string[][]})=><div className="grid">{items.map(([h,p])=><article className="card" key={h}><h3>{h}</h3><p>{p}</p></article>)}</div>;
+export const ServiceCards=()=><div className="grid">{SERVICES.map(s=><Link className="card" key={s.slug} href={`/services/${s.slug}`}><h3>{s.name}</h3><p>{s.text}</p></Link>)}</div>;
+export const Steps=()=><ol className="grid">{STEPS.map(([h,p],i)=><li className="card" key={h}><h3>{i+1}. {h}</h3><p>{p}</p></li>)}</ol>;
+export const CTA=()=><section className="cta"><div className="wrap"><h2>Have an idea or a process to fix?</h2><p>Tell us what you need. We will suggest a sensible first step.</p><Link className="btn" href="/contact">Start the conversation</Link></div></section>;
+export function Header(){const links=<>{NAV.slice(0,2).map(([h,t])=><Link key={h} href={h}>{t}</Link>)}<details><summary>Services</summary><div>{SERVICES.map(s=><Link key={s.slug} href={`/services/${s.slug}`}>{s.name}</Link>)}</div></details>{NAV.slice(2).map(([h,t])=><Link key={h} href={h}>{t}</Link>)}</>;
+return <header><div className="wrap bar"><Link href="/" className="logo"><img src="/assets/logo/ybcsoft-logo.jpg" alt="" width={40} height={40}/>YBCSOFT</Link><nav className="desk">{links}</nav><details className="mob"><summary>Menu</summary><nav>{links}</nav></details></div></header>}
+export const Footer=()=><footer><div className="wrap grid"><div><h3>YBCSOFT</h3><p>Transforming ideas into powerful digital solutions.</p></div><div><h3>Company</h3>{NAV.map(([h,t])=><Link key={h} href={h}>{t}</Link>)}</div><div><h3>Services</h3>{SERVICES.map(s=><Link key={s.slug} href={`/services/${s.slug}`}>{s.name}</Link>)}</div><div><h3>Contact</h3><a href={`mailto:${SITE.email}`}>{SITE.email}</a><a href={SITE.wa}>WhatsApp {SITE.phone}</a><a href={SITE.facebook}>Facebook</a></div></div><p className="wrap">© {new Date().getFullYear()} YBCSOFT</p></footer>;
+export const Stats=()=><div className="stats">{[[SERVICES.length,"services"],[INDUSTRIES.length,"industries"],[STEPS.length,"delivery steps"]].map(([n,t])=><p key={t}><b style={{"--n":n} as React.CSSProperties} aria-label={String(n)}/>{t}</p>)}</div>;
